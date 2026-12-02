@@ -75,6 +75,18 @@ class RestoreControllerTest {
                 .andExpect(content().string(containsString("in <span class=\"mono break\">/backups</span>")));
     }
 
+    /** How much is about to be applied, as the backup's own page shows it, before typing the name. */
+    @Test
+    void theConfirmationPageShowsTheBackupsSize() throws Exception {
+        givenBackupAndTarget();
+
+        mockMvc.perform(get("/restores/new").param("backup", BACKUP_ID.toString()))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("<dt>Size</dt>")))
+                .andExpect(content().string(containsString(">8.0 KB</dd>")))
+                .andExpect(content().string(containsString("title=\"8192 bytes\"")));
+    }
+
     /** The caveat people assume wrongly, so the page has to say it. */
     @Test
     void theConfirmationPageSaysWhatRestoreDoesNotDo() throws Exception {

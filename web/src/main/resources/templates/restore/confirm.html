@@ -66,6 +66,8 @@
       <dd><span class="badge badge-neutral" th:text="${target.engine.displayName}">MySQL</span></dd>
       <dt th:text="#{backup.artifact}">Artifact</dt>
       <dd th:replace="~{fragments/artifact-path :: artifactPath(${backup.artifactPath})}">…</dd>
+      <dt th:text="#{backups.col.size}">Size</dt>
+      <dd class="mono" th:text="${byteSizes.readable(backup.sizeBytes)}" th:title="${backup.sizeBytes != null ? #messages.msg('backup.bytes', backup.sizeBytes) : null}">—</dd>
       <dt th:text="#{restoreConfirm.into}">Restore into</dt>
       <dd th:text="${target.name}">production</dd>
     </dl>
